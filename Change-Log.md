@@ -1,6 +1,13 @@
 ## change log
 
-### 5.0.1 - CURRENT
+### 5.0.4 - CURRENT
+* **Breaking:** removed `getLastUpdateTimestamp()` and `getFootprint()` from `DataObject` interface — use `getObjectInfo().getLastChangeTimestamp()` and `getObjectInfo().getFootprint()` instead
+* Added REST API generator layer: `RestVOGenerator` (per-document VO), `RestResourceGenerator` (per-module JAX-RS resource with full CRUD), `RestAPIGenerator` (orchestrator)
+* Added MCP tools generator layer: `McpToolsGenerator` (per-module `{Module}McpTools.java` with List/Get/Update inner classes per document), `McpAPIGenerator` (orchestrator)
+* Retired legacy `generateRestAction` from `ModuleActionsGenerator`; `generateTransferAction` now uses the REST PUT endpoint
+* Generator: optional config files (datatypes, decorators, filters, validators) now print a WARN to stderr instead of silently swallowing parse errors
+
+### 5.0.1
 * changed default items on page to 100, changed options: removed 5,10, 25
 * removed generation of not-required exceptions (NonFound exception in service layer, which were not used)
 
