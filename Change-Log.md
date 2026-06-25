@@ -1,6 +1,8 @@
 ## change log
 
-### 5.0.4 - CURRENT
+### 5.0.5-SNAPSHOT
+
+### 5.0.4
 * **Breaking:** removed `getLastUpdateTimestamp()` and `getFootprint()` from `DataObject` interface — use `getObjectInfo().getLastChangeTimestamp()` and `getObjectInfo().getFootprint()` instead
 * Added REST API generator layer: `RestVOGenerator` (per-document VO), `RestResourceGenerator` (per-module JAX-RS resource with full CRUD), `RestAPIGenerator` (orchestrator)
 * Added MCP tools generator layer: `McpToolsGenerator` (per-module `{Module}McpTools.java` with List/Get/Update inner classes per document), `McpAPIGenerator` (orchestrator)
