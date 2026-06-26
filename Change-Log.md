@@ -1,5 +1,8 @@
 ## change log
 
+### 5.0.6 - 2026-06-26
+* `McpToolsGenerator` now generates a Create tool per document (`{module}_create_{document}`) alongside the existing List/Get/Update tools — builds an empty document via its factory, sets any provided fields (with type parsing for primitives and per-language handling for multilingual fields/links), persists via `create{Document}`, and returns the new id; the tool is registered in the per-document and `all()` bundle methods
+
 ### 5.0.5 - 2026-06-26
 * Generation failures now fail the Maven build instead of being logged and ignored: `GeneratorMojo` rethrows caught exceptions as `MojoExecutionException` (previously logged at INFO and swallowed, so the build kept going)
 * `datadef.xml` and `context.xml` parse errors now propagate and fail the build (were `printStackTrace` + partial result); `FileWriter` now fails on write errors of generated files; `CMSFilterGenerator`, `CMSMappingsConfiguratorGenerator` and `ModuleActionsGenerator` section generation now propagate instead of print-and-continue
