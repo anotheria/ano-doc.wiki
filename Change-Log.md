@@ -3,7 +3,7 @@
 ### 5.0.5-SNAPSHOT
 * Generation failures now fail the Maven build instead of being logged and ignored: `GeneratorMojo` rethrows caught exceptions as `MojoExecutionException` (previously logged at INFO and swallowed, so the build kept going)
 * `datadef.xml` and `context.xml` parse errors now propagate and fail the build (were `printStackTrace` + partial result); `FileWriter` now fails on write errors of generated files; `CMSFilterGenerator`, `CMSMappingsConfiguratorGenerator` and `ModuleActionsGenerator` section generation now propagate instead of print-and-continue
-* Optional config parsers (datatypes/decorators/filters/validators) now fail fast with a clean message and are cleanly skipped with a WARN instead of printing a stack trace and using partial data; a present-but-malformed optional file remains non-fatal (unchanged optional-file behaviour)
+* Optional config files (datatypes/decorators/filters/validators) are now skipped with a WARN only when absent; a present-but-malformed one fails the build instead of being silently ignored with partial data
 * `editview_def.xml` stays optional — data-only generation is still supported
 
 ### 5.0.4
