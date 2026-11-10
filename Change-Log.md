@@ -1,5 +1,22 @@
 ## change log
 
+### 5.1.1 - 2026-11-10
+* Generated CMS dialogs now escape the values of single-line input fields — `<ano:write>` defaults to `filter=false`, so values containing double quotes were cut off in the browser and the truncated text overwrote the stored value on save (refs anotheria/houseid-backend#259)
+* Updated parent to 4.6 and migrated tests from JUnit 4 to JUnit 5 (junit-jupiter 5.11); removed the redundant JUnit 4 `MirrorTestSuite`
+* Bumped ano-util to 4.0.10 and moskito to 5.0.2
+
+### 5.1.0 - 2026-10-02
+* Added auto-transfer support: documents now remember when they were last transferred to another instance (`AbstractASGDocument.getLastTransferTimestamp()`/`setLastTransferTimestamp()`, kept as an internal property so it doesn't change footprint, author or last update timestamp)
+* `ObjectInfo` exposes `lastTransferTimestamp` and `getLastTransferTimestampAsISO()` ("never" if not transferred); also included in its XML representation
+* New `ASGService.markDocumentsTransferred(Map<String, List<String>>, long)` (default no-op); CMS-based services generate an implementation that stamps all documents of a transfer and stores the module once, without firing update events (which would retrigger the transfer)
+* Fixed JSP name clash between container pages and document show pages (e.g. `Parent.elements` vs. document `ParentElement`), which made one page silently overwrite the other and failed at runtime with "No bean found under attribute key pagingControl"; container pages are now named `Show<Document>Container<Property>`
+* Generator now fails loudly when two artefacts with different content would be written to the same file
+
+### 5.0.7 - 2026-09-28
+* New transfer logic built on the REST API: added `TransferAPIGenerator` and `TransferSupportGenerator`, which generate a per-module `<Module>TransferSupport` (loads documents and collects their links) and a `TransferSupportRegistrar`; the transfer engine itself now lives in ano-site (`net.anotheria.anosite.transfer.DocumentTransferService`)
+* Removed the old JSON-based transfer code from generated services (`fetch<Document>`, `executeParsingForDocument`, generated `ModuleName`/`DocumentName` enums and parsing util service) and from `ModuleActionsGenerator`
+* Extended REST VO and REST resource generators for the transfer
+
 ### 5.0.6 - 2026-06-26
 * `McpToolsGenerator` now generates a Create tool per document (`{module}_create_{document}`) alongside the existing List/Get/Update tools — builds an empty document via its factory, sets any provided fields (with type parsing for primitives and per-language handling for multilingual fields/links), persists via `create{Document}`, and returns the new id; the tool is registered in the per-document and `all()` bundle methods
 
